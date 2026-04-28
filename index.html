@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYPHER APP</title>
+    <link  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {padding: 20px; background-color: #1b3753;}
+        .container { max-width: 600px;}
+        .card {margin-bottom: 20px; padding: 20px;}
+    </style>
+</head>
+<body >
+    <div class="container">
+        <h1 class="text-center mb-4 " style="font-weight: bold; color: rgb(124, 117, 148);">Encrypt & Decrypt Text Online @ JAYS</h1>
+        <div class="card shadow-sm">
+            <h3>Encrypt</h3>
+            <textarea id="encryptText" class="form-control mb-2" placeholder="Enter Message To Encrypt"></textarea>
+            <input type="text" id="encryptKey" class="form-control mb-2" placeholder="Secret Key">
+            <button id="encryptBtn" class="btn btn-primary">Encrypt</button>
+            <p class="mt-3"> <strong>Result:</strong> <span id="encryptResult" class="text-break"></span></p>
+        </div>
+        <div class="card shadow-sm">
+            <h3>Decrypt</h3>
+            <textarea id="decryptText" class="form-control mb-2" placeholder="Enter encrypted text"></textarea>
+            <input type="text" id="decryptKey" class="form-control mb-2" placeholder="Secret Key">
+            <button id="decryptBtn" class="btn btn-success">Decrypt</button>
+            <p class="mt-3"> <strong>Result:</strong> <span id="decryptResult" class="text-break"></span></p> 
+        </div>
+        <div>
+            <img src="media/location_on_24dp_FFFF_FILL0_wght400_GRAD0_opsz24.svg" alt=""> SQI College Opp. Jaiz Bank Ogo-Oluwa Osogbo, Osun State. <br>
+            <img src="media/copyright_24dp_FFFF_FILL0_wght400_GRAD0_opsz24.svg" alt=""> 2026 <br>
+
+
+            
+        </div>
+
+    </div>
+    
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+   <script>
+    const encryptBtn = document.getElementById('encryptBtn'); // Fixed typo in name
+    const decryptBtn = document.getElementById('decryptBtn');
+
+    encryptBtn.addEventListener('click', () => {
+        const text = document.getElementById('encryptText').value;
+        const key = document.getElementById('encryptKey').value;
+
+        if (text && key) {
+            // Changed cryptoJS to CryptoJS and tostring to toString
+            const encrypted = CryptoJS.AES.encrypt(text, key).toString();
+            document.getElementById('encryptResult').innerText = encrypted;
+        } else {
+            alert("Please enter both text and a key!");
+        }
+    });
+
+    decryptBtn.addEventListener('click', () => {
+        const cipherText = document.getElementById('decryptText').value;
+        const key = document.getElementById('decryptKey').value;
+
+        if (cipherText && key) {
+            try {
+                const bytes = CryptoJS.AES.decrypt(cipherText, key);
+                // Changed tostring to toString and cryptoJS to CryptoJS
+                const originalText = bytes.toString(CryptoJS.enc.Utf8);
+
+                if (originalText) {
+                    document.getElementById('decryptResult').innerText = originalText;
+                } else {
+                    document.getElementById('decryptResult').innerText = "X Invalid Key";
+                }
+            } catch (e) {
+                document.getElementById('decryptResult').innerText = "X Error: Invalid data";
+            }
+        } else {
+            alert("Please enter the encrypted text and the key!");
+        }
+    });
+</script>
+</body>
+</html>
